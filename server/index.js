@@ -454,5 +454,6 @@ app.post('/api/image', async (q, r) => {
 
 const dist = path.join(root, 'dist');
 if (fs.existsSync(dist)) app.use(express.static(dist));
-app.listen(3001, '127.0.0.1', () => console.log('SOUFIAN AI API on http://127.0.0.1:3001'));
+const PORT = Number(process.env.PORT) || 3001;
+app.listen(PORT, '0.0.0.0', () => console.log(`SOUFIAN AI running on port ${PORT}`));
 
